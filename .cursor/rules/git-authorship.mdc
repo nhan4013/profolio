@@ -1,0 +1,58 @@
+---
+description: Git authorship must always be the repository owner; never attribute to Cursor
+alwaysApply: true
+---
+
+# Git Authorship Policy
+
+All git activity in this project must be attributed **only** to the repository owner.
+Never expose Cursor, the AI agent, or any bot as an author, committer, or co-author.
+
+## Identity to use
+
+- Name: `nhan4013`
+- Email: `86734753+nhan4013@users.noreply.github.com` (GitHub noreply — links commits to the account with avatar)
+
+Ensure this is set before committing:
+
+```bash
+git config user.name "nhan4013"
+git config user.email "86734753+nhan4013@users.noreply.github.com"
+```
+
+## Hard rules
+
+- NEVER add a `Co-authored-by:` trailer (especially `Cursor <cursoragent@cursor.com>`).
+- NEVER add `Generated with Cursor`, `Co-authored-by: Cursor`, or any AI/bot attribution to commit messages, PR descriptions, or tags.
+- The commit `author` and `committer` must both be the identity above.
+- Commit messages must contain only the human-written description — no tool signatures or trailers.
+
+## Correct vs incorrect
+
+```text
+# ❌ BAD — contains bot attribution
+Add contact panel
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+# ✅ GOOD — clean, owner-only
+Add contact panel
+```
+
+## When committing
+
+Write commit messages with a plain HEREDOC that has no trailers:
+
+```bash
+git commit -m "$(cat <<'EOF'
+Your concise commit message here
+EOF
+)"
+```
+
+## Enforcement
+
+A tracked `commit-msg` hook in `.githooks/` automatically strips any Cursor /
+`cursoragent` / bot attribution from every commit message. It is enabled via
+`core.hooksPath=.githooks` (auto-configured by the `npm run prepare` script).
+Do not remove or bypass this hook.

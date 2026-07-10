@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "ast-grep": {
+      "command": "/root/.local/bin/uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/ast-grep/ast-grep-mcp",
+        "ast-grep-server"
+      ],
+      "env": {}
+    },
+    "semgrep": {
+      "command": "/root/.local/bin/uvx",
+      "args": [
+        "semgrep",
+        "mcp"
+      ],
+      "env": {}
+    },
+    "sonarqube": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--init",
+        "--pull=always",
+        "--add-host=host.docker.internal:host-gateway",
+        "-e",
+        "SONARQUBE_URL",
+        "-e",
+        "SONARQUBE_TOKEN",
+        "sonarsource/sonarqube-mcp"
+      ],
+      "env": {
+        "SONARQUBE_URL": "http://host.docker.internal:9000",
+        "SONARQUBE_TOKEN": "squ_ffda00a97dac05f7b7d5c1ec6d800ccbdbce8ab9"
+      }
+    },
+    "memory": {
+      "command": "/root/projects/ssicrm-workspace/tools/node_modules/.bin/mcp-server-memory",
+      "args": [],
+      "env": {
+        "MEMORY_FILE_PATH": "/root/projects/profolio/.cursor/mcp-memory.json"
+      }
+    }
+  }
+}
