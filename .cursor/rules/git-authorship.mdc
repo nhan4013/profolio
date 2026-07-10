@@ -50,6 +50,12 @@ EOF
 )"
 ```
 
+## Commit style
+
+- Commit normally — one commit per logical change. Do NOT squash, amend, or
+  rewrite existing history unless the user explicitly asks for it.
+- Prefer new incremental commits over `--amend` / force-push.
+
 ## Enforcement
 
 A tracked `commit-msg` hook in `.githooks/` automatically strips any Cursor /
