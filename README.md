@@ -1,6 +1,6 @@
 # profolio — Retro Terminal Portfolio
 
-A green-on-black, CRT/terminal-themed developer portfolio for **Xuan Nhan Pham** ([nhan4013](https://github.com/nhan4013)).
+A green-on-black, CRT/terminal-themed developer portfolio for **Lucas** ([nhan4013](https://github.com/nhan4013)).
 Built with Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion.
 
 ![status](https://img.shields.io/badge/status-online-00ff9c?style=flat-square)
