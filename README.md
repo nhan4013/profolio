@@ -2,9 +2,9 @@
 
 # profolio — Retro CRT Terminal Portfolio
 
-**Portfolio lập trình viên phong cách CRT/terminal 3D** — màn hình phosphor xanh trên nền đen, mô phỏng một chiếc màn hình cũ mà bạn có thể "boot in" để duyệt portfolio như một hệ điều hành tí hon.
+**A green-on-black, CRT/terminal-themed 3D developer portfolio** — a real-time WebGL scene with a retro monitor you can "boot into" and browse like a tiny operating system.
 
-Xây bằng **Next.js (App Router) · TypeScript · Tailwind CSS · Three.js / React Three Fiber · Framer Motion · Zustand**, export tĩnh và deploy tự động lên **Cloudflare Pages**.
+Built with **Next.js (App Router) · TypeScript · Tailwind CSS · Three.js / React Three Fiber · Framer Motion · Zustand**, exported as a static site and auto-deployed to **Cloudflare Pages**.
 
 [![Live Demo](https://img.shields.io/badge/live-profolio--4v4.pages.dev-00ff9c?style=flat-square&logo=cloudflare&logoColor=white)](https://profolio-4v4.pages.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
@@ -14,235 +14,233 @@ Xây bằng **Next.js (App Router) · TypeScript · Tailwind CSS · Three.js / R
 [![Deploy](https://img.shields.io/github/actions/workflow/status/nhan4013/profolio/deploy.yml?style=flat-square&label=deploy&logo=github)](https://github.com/nhan4013/profolio/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-00ff9c?style=flat-square)](./LICENSE)
 
-[**🖥️ Xem live demo →**](https://profolio-4v4.pages.dev)
+[**🖥️ View live demo →**](https://profolio-4v4.pages.dev)
 
 </div>
 
 ---
 
-## 📑 Mục lục
+## 📑 Table of Contents
 
 - [Preview](#-preview)
-- [Tính năng](#-tính-năng)
-- [Tech stack](#-tech-stack)
-- [Yêu cầu môi trường](#-yêu-cầu-môi-trường)
-- [Cài đặt & chạy local](#-cài-đặt--chạy-local)
-- [Các script npm](#-các-script-npm)
-- [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-- [Chỉnh sửa nội dung](#-chỉnh-sửa-nội-dung)
-- [Tùy biến giao diện](#-tùy-biến-giao-diện)
-- [Deploy (Cloudflare Pages + CI/CD)](#-deploy-cloudflare-pages--cicd)
-- [Đóng góp](#-đóng-góp)
-- [Tác giả & liên hệ](#-tác-giả--liên-hệ)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Requirements](#-requirements)
+- [Getting Started](#-getting-started)
+- [npm Scripts](#-npm-scripts)
+- [Project Structure](#-project-structure)
+- [Editing Content](#-editing-content)
+- [Customizing the Look](#-customizing-the-look)
+- [Deployment (Cloudflare Pages + CI/CD)](#-deployment-cloudflare-pages--cicd)
+- [Contributing](#-contributing)
+- [Author & Contact](#-author--contact)
 - [License](#-license)
 
 ---
 
 ## 🖼 Preview
 
-> ⚠️ **Placeholder** — thêm ảnh/GIF thật vào `docs/preview.png` (hoặc `docs/preview.gif`) rồi ảnh sẽ tự hiển thị ở đây.
-
 <div align="center">
 
-![Ảnh preview của profolio — màn hình CRT retro với terminal xanh](./docs/preview.png)
+![profolio preview — a retro 3D CRT monitor showing the terminal boot screen](./docs/preview.png)
 
-*Trải nghiệm 3D (desktop): click vào màn hình CRT để "boot in".*
+*The 3D experience (desktop): click the monitor to "boot in".*
 
 </div>
 
-**👉 Bản thật đang chạy tại:** <https://profolio-4v4.pages.dev>
+**👉 Live version:** <https://profolio-4v4.pages.dev>
 
 ---
 
-## ✨ Tính năng
+## ✨ Features
 
-- **Trải nghiệm CRT 3D (desktop)** — cảnh WebGL real-time với một màn hình retro đặt trên bàn. Click để *boot in*: camera zoom vào màn hình và toàn bộ portfolio chạy *bên trong* chiếc CRT như một OS tí hon. Nhấn `Esc` để lùi ra. Lấy cảm hứng từ [henryheffernan.com](https://henryheffernan.com/).
-- **2D fallback mượt mà** — thiết bị mobile, `prefers-reduced-motion`, hoặc không hỗ trợ WebGL sẽ nhận trang terminal full-screen. Có nút *lite mode* để chuyển thủ công.
-- **Boot sequence intro** — log BIOS/boot giả được gõ ra khi tải trang.
-- **Hiệu ứng CRT** — bloom, chromatic aberration, scanlines, noise, vignette (3D) cùng scanline / phosphor text-glow (DOM).
-- **Điều hướng kiểu terminal** — mỗi section được đóng khung như một lệnh shell.
-- **Âm thanh tổng hợp** — tiếng ù CRT + blip power-on bằng Web Audio API (không cần file asset). Mặc định tắt tiếng, có nút bật, không bao giờ autoplay.
-- **Skill meter động**, typewriter cho role, section reveal khi scroll.
-- **Responsive & accessible** — tôn trọng `prefers-reduced-motion`.
+- **3D CRT experience (desktop)** — a real-time WebGL scene with a chunky retro monitor sitting on a desk. Click to *boot in*: the camera zooms into the screen and the whole portfolio runs *inside* the CRT like a tiny OS. Press `Esc` to step back out. Inspired by [henryheffernan.com](https://henryheffernan.com/).
+- **Graceful 2D fallback** — mobile, `prefers-reduced-motion`, or non-WebGL devices get the full-screen terminal site instead. A *lite mode* button also switches manually.
+- **Boot sequence intro** — a fake BIOS/boot log that types out on load.
+- **CRT effects** — bloom, chromatic aberration, scanlines, noise, and vignette (3D), plus scanlines / phosphor text-glow (DOM).
+- **Terminal-style navigation** — every section is framed as a shell command.
+- **Synthesized audio** — a subtle CRT hum + power-on blip via the Web Audio API (no asset files). Muted by default, with a toggle, and never autoplays.
+- **Animated skill meters**, typewriter role text, and scroll-reveal sections.
+- **Fully responsive & accessible** — honours `prefers-reduced-motion`.
 
 ---
 
-## 🧰 Tech stack
+## 🧰 Tech Stack
 
-| Hạng mục         | Lựa chọn                                                        |
+| Concern          | Choice                                                          |
 | ---------------- | -------------------------------------------------------------- |
 | Framework        | [Next.js 14](https://nextjs.org/) (App Router, static export)  |
-| Ngôn ngữ         | [TypeScript 5](https://www.typescriptlang.org/)                |
-| Styling          | [Tailwind CSS 3](https://tailwindcss.com/) + CSS tùy chỉnh     |
-| Animation 2D     | [Framer Motion](https://www.framer.com/motion/)                |
+| Language         | [TypeScript 5](https://www.typescriptlang.org/)                |
+| Styling          | [Tailwind CSS 3](https://tailwindcss.com/) + custom CSS        |
+| 2D animation     | [Framer Motion](https://www.framer.com/motion/)                |
 | 3D / WebGL       | [Three.js](https://threejs.org/) · [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) · [drei](https://github.com/pmndrs/drei) · [postprocessing](https://github.com/pmndrs/postprocessing) |
 | State management | [Zustand](https://github.com/pmndrs/zustand)                   |
-| Audio            | Web Audio API (tổng hợp) · [Howler](https://howlerjs.com/)     |
+| Audio            | Web Audio API (synthesized) · [Howler](https://howlerjs.com/)  |
 | Fonts            | `VT323` + `Press Start 2P` (Google Fonts)                      |
 | Hosting / CI-CD  | [Cloudflare Pages](https://pages.cloudflare.com/) + GitHub Actions |
 
-> **Về model 3D:** chiếc CRT được dựng **thủ tục (procedural)** từ các primitive của Three.js trong `components/three/CrtMonitor.tsx`, nên **không có asset nhị phân** cần tải và tọa độ màn hình luôn chính xác. Nếu muốn dùng model CC0, thả một file `.glb` vào `public/models/`, load bằng `useGLTF` của drei rồi đặt `<Html>` lên mặt màn hình của model.
+> **About the 3D model:** the CRT is built **procedurally** from Three.js primitives in `components/three/CrtMonitor.tsx`, so there are **no binary assets** to download and the screen coordinates are exact. To use a CC0 model instead, drop a `.glb` into `public/models/`, load it with drei's `useGLTF`, and place the `<Html>` screen at the model's screen face.
 
 ---
 
-## ⚙️ Yêu cầu môi trường
+## ⚙️ Requirements
 
-| Công cụ  | Phiên bản khuyến nghị        |
-| -------- | ---------------------------- |
-| Node.js  | **≥ 20** (CI dùng Node 20)   |
-| npm      | ≥ 10 (đi kèm Node 20)        |
-| Git      | Bất kỳ bản gần đây           |
+| Tool     | Recommended version         |
+| -------- | --------------------------- |
+| Node.js  | **≥ 20** (CI uses Node 20)  |
+| npm      | ≥ 10 (ships with Node 20)   |
+| Git      | Any recent version          |
 
-> Dự án export tĩnh (`output: "export"`) nên **không cần server Node khi chạy production** — chỉ cần một static host bất kỳ.
+> The project is statically exported (`output: "export"`), so **no Node server is required in production** — any static host will do.
 
 ---
 
-## 🚀 Cài đặt & chạy local
+## 🚀 Getting Started
 
 ```bash
-# 1. Clone repo
+# 1. Clone the repo
 git clone https://github.com/nhan4013/profolio.git
 cd profolio
 
-# 2. Cài dependencies
+# 2. Install dependencies
 npm install
 
-# 3. Chạy dev server
+# 3. Start the dev server
 npm run dev
 ```
 
-Mở <http://localhost:3000> trên trình duyệt. Server có hot-reload — cứ sửa file là trang tự cập nhật.
+Open <http://localhost:3000> in your browser. The dev server has hot reload — edit a file and the page updates automatically.
 
-Để chạy thử bản build tĩnh (giống production):
+To try the static build (production-like):
 
 ```bash
-npm run build     # xuất ra thư mục ./out
-npx serve out     # hoặc bất kỳ static server nào, ví dụ: python -m http.server -d out
+npm run build     # outputs the ./out directory
+npx serve out     # or any static server, e.g. python -m http.server -d out
 ```
 
 ---
 
-## 📜 Các script npm
+## 📜 npm Scripts
 
-| Script                      | Mô tả                                                                 |
+| Script                      | Description                                                           |
 | --------------------------- | --------------------------------------------------------------------- |
-| `npm run dev`               | Chạy dev server tại `http://localhost:3000` (hot reload).             |
-| `npm run build`             | Build & export tĩnh ra thư mục `out/`.                                |
-| `npm run start`             | Serve bản build production của Next.js.                               |
-| `npm run lint`              | Chạy ESLint (`next lint`).                                            |
-| `npm run deploy:cloudflare` | Build rồi deploy thẳng `out/` lên Cloudflare Pages qua `wrangler`.    |
-| `npm run prepare`           | Cấu hình Git hooks (`core.hooksPath .githooks`) — chạy tự động sau `npm install`. |
+| `npm run dev`               | Start the dev server at `http://localhost:3000` (hot reload).         |
+| `npm run build`             | Build & statically export to the `out/` directory.                    |
+| `npm run start`             | Serve the Next.js production build.                                   |
+| `npm run lint`              | Run ESLint (`next lint`).                                             |
+| `npm run deploy:cloudflare` | Build, then deploy `out/` to Cloudflare Pages via `wrangler`.         |
+| `npm run prepare`           | Configure Git hooks (`core.hooksPath .githooks`) — runs automatically after `npm install`. |
 
 ---
 
-## 🗂 Cấu trúc thư mục
+## 🗂 Project Structure
 
 ```text
 profolio/
 ├─ app/
 │  ├─ layout.tsx            # fonts + metadata (SEO, OpenGraph)
-│  ├─ page.tsx              # render <ExperienceGate/>
-│  └─ globals.css           # design system CRT / terminal
+│  ├─ page.tsx              # renders <ExperienceGate/>
+│  └─ globals.css           # CRT / terminal design system
 ├─ components/
-│  ├─ ExperienceGate.tsx    # chọn 3D hay 2D theo thiết bị / khả năng
-│  ├─ Site2D.tsx            # fallback 2D full-screen
-│  ├─ ScreenContent.tsx     # thân portfolio (dùng chung cho 2D + 3D)
-│  ├─ BootGate.tsx          # gating cho boot sequence
-│  ├─ BootSequence.tsx      # log boot giả gõ dần
-│  ├─ AudioManager.tsx      # hum + blip tổng hợp
-│  ├─ ErrorBoundary.tsx     # bắt lỗi runtime của cảnh 3D
+│  ├─ ExperienceGate.tsx    # picks 3D vs 2D based on device / capability
+│  ├─ Site2D.tsx            # full-screen 2D fallback
+│  ├─ ScreenContent.tsx     # the portfolio body (shared by 2D + 3D)
+│  ├─ BootGate.tsx          # boot-sequence gating
+│  ├─ BootSequence.tsx      # typed fake boot log
+│  ├─ AudioManager.tsx      # synthesized hum + blip
+│  ├─ ErrorBoundary.tsx     # catches 3D-scene runtime errors
 │  ├─ Nav / Hero / About / Experience / Skills / Projects / Blog / Contact / Footer
 │  ├─ TypeWriter.tsx · Section.tsx · CrtOverlay.tsx · ScreenOverlay.tsx · IdleScreen.tsx
 │  └─ three/
 │     ├─ Scene.tsx          # R3F Canvas, lights, floor
-│     ├─ CrtMonitor.tsx     # CRT procedural + <Html> mount portfolio
-│     ├─ CameraRig.tsx      # góc intro + zoom click-to-enter
+│     ├─ CrtMonitor.tsx     # procedural CRT + <Html> mounting the portfolio
+│     ├─ CameraRig.tsx      # intro angle + click-to-enter zoom
 │     ├─ Effects.tsx        # bloom / chromatic aberration / scanline / vignette
-│     └─ Overlay3D.tsx      # enter hint, exit, nút sound + lite-mode
+│     └─ Overlay3D.tsx      # enter hint, exit, sound + lite-mode buttons
 ├─ data/
-│  └─ portfolio.ts          # ← TOÀN BỘ nội dung site
+│  └─ portfolio.ts          # ← ALL site content
 ├─ lib/
 │  └─ store.ts              # Zustand (entered / muted / loaded)
-├─ public/                  # asset tĩnh (audio, ảnh, resume.pdf...)
+├─ public/                  # static assets (audio, images, resume.pdf, ...)
 ├─ .github/workflows/
 │  └─ deploy.yml            # CI/CD → Cloudflare Pages
 ├─ next.config.mjs          # output: "export", images.unoptimized
-├─ tailwind.config.ts       # palette term.*, keyframes
-└─ wrangler.toml            # cấu hình Cloudflare Pages (output dir = out)
+├─ tailwind.config.ts       # term.* palette, keyframes
+└─ wrangler.toml            # Cloudflare Pages config (output dir = out)
 ```
 
 ---
 
-## ✏️ Chỉnh sửa nội dung
+## ✏️ Editing Content
 
-Toàn bộ nội dung site nằm trong **một file duy nhất**: [`data/portfolio.ts`](./data/portfolio.ts).
+All site content lives in **one file**: [`data/portfolio.ts`](./data/portfolio.ts).
 
-Cập nhật các export sau là cả site tự đổi theo — **không cần sửa component** cho các thay đổi nội dung thông thường:
+Update the exports below and the whole site follows — **no component edits** are needed for normal content changes:
 
-| Export       | Nội dung                                            |
-| ------------ | --------------------------------------------------- |
-| `profile`    | Tên, handle, role, location, tagline, email, bio    |
-| `socials`    | Link GitHub / LinkedIn / Email                      |
-| `skills`     | Nhóm kỹ năng + mức độ (0–100)                        |
-| `projects`   | Danh sách dự án (name, description, stack, repo...)  |
-| `posts`      | Bài blog (title, date, excerpt, tags)               |
-| `experience` | Kinh nghiệm làm việc                                |
+| Export       | Content                                              |
+| ------------ | ---------------------------------------------------- |
+| `profile`    | Name, handle, role, location, tagline, email, bio     |
+| `socials`    | GitHub / LinkedIn / Email links                       |
+| `skills`     | Skill groups + levels (0–100)                         |
+| `projects`   | Project list (name, description, stack, repo, ...)    |
+| `posts`      | Blog posts (title, date, excerpt, tags)               |
+| `experience` | Work experience                                       |
 
-Đặt CV vào `public/resume.pdf` để kích hoạt link résumé.
-
----
-
-## 🎨 Tùy biến giao diện
-
-- **Palette & hiệu ứng** định nghĩa trong `tailwind.config.ts` (các màu `term.*`, keyframes) và `app/globals.css` (overlay CRT, tiện ích glow).
-- Đổi biến `--crt-green` trong `app/globals.css` để **re-theme toàn bộ terminal** chỉ với một dòng.
+Drop your CV at `public/resume.pdf` to enable the résumé link.
 
 ---
 
-## ☁️ Deploy (Cloudflare Pages + CI/CD)
+## 🎨 Customizing the Look
 
-Dự án được export tĩnh (`next build` → thư mục `out/`) và host trên **Cloudflare Pages**.
+- The **palette & effects** are defined in `tailwind.config.ts` (`term.*` colors, keyframes) and `app/globals.css` (CRT overlays, glow utilities).
+- Change the `--crt-green` variable in `app/globals.css` to **re-theme the whole terminal** with a single line.
 
-### 1. Tự động qua GitHub Actions (khuyến nghị)
+---
 
-Mỗi lần push lên nhánh `main` (hoặc chạy thủ công qua *workflow_dispatch*), workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) sẽ:
+## ☁️ Deployment (Cloudflare Pages + CI/CD)
 
-1. Checkout code, setup Node 20, `npm ci`.
-2. `npm run build` → xuất `out/`.
-3. Deploy `out/` lên Cloudflare Pages bằng `cloudflare/wrangler-action`.
+The project is statically exported (`next build` → the `out/` directory) and hosted on **Cloudflare Pages**.
 
-Cần cấu hình 2 **secret** trong repo (*Settings → Secrets and variables → Actions*):
+### 1. Automatic via GitHub Actions (recommended)
 
-| Secret                  | Mô tả                                                        |
+On every push to `main` (or a manual *workflow_dispatch*), the workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) will:
+
+1. Check out the code, set up Node 20, run `npm ci`.
+2. `npm run build` → produce `out/`.
+3. Deploy `out/` to Cloudflare Pages using `cloudflare/wrangler-action`.
+
+You need to configure two **secrets** in the repo (*Settings → Secrets and variables → Actions*):
+
+| Secret                  | Description                                                   |
 | ----------------------- | ------------------------------------------------------------ |
-| `CLOUDFLARE_API_TOKEN`  | API token có quyền *Cloudflare Pages: Edit*                  |
-| `CLOUDFLARE_ACCOUNT_ID` | Account ID của tài khoản Cloudflare                          |
+| `CLOUDFLARE_API_TOKEN`  | API token with the *Cloudflare Pages: Edit* permission       |
+| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID                                   |
 
-### 2. Deploy thủ công từ máy local
+### 2. Manual deploy from your machine
 
 ```bash
-# Cần đăng nhập wrangler trước: npx wrangler login
+# Log in to wrangler first: npx wrangler login
 npm run deploy:cloudflare
 ```
 
-Lệnh này build rồi chạy `wrangler pages deploy out --project-name profolio`. Cấu hình project (tên, thư mục output) nằm trong [`wrangler.toml`](./wrangler.toml).
+This builds and runs `wrangler pages deploy out --project-name profolio`. The project config (name, output directory) lives in [`wrangler.toml`](./wrangler.toml).
 
 ---
 
-## 🤝 Đóng góp
+## 🤝 Contributing
 
-Đây là portfolio cá nhân, nhưng mọi góp ý, báo lỗi hay đề xuất đều được hoan nghênh!
+This is a personal portfolio, but feedback, bug reports, and suggestions are always welcome!
 
-1. **Fork** repo và tạo nhánh mới: `git checkout -b feature/ten-tinh-nang`
-2. Commit thay đổi: `git commit -m "Add: mô tả ngắn gọn"`
-3. Chạy `npm run lint` để đảm bảo không có lỗi.
-4. **Push** và mở **Pull Request** mô tả rõ thay đổi.
+1. **Fork** the repo and create a branch: `git checkout -b feature/your-feature`
+2. Commit your changes: `git commit -m "Add: short description"`
+3. Run `npm run lint` to make sure there are no errors.
+4. **Push** and open a **Pull Request** describing your change.
 
-Với thay đổi lớn, hãy [mở issue](https://github.com/nhan4013/profolio/issues) để thảo luận trước.
+For larger changes, please [open an issue](https://github.com/nhan4013/profolio/issues) to discuss first.
 
 ---
 
-## 👤 Tác giả & liên hệ
+## 👤 Author & Contact
 
 **Xuan Nhan Pham** ([@nhan4013](https://github.com/nhan4013)) — Full-Stack Software Engineer, Ho Chi Minh City, Vietnam.
 
@@ -255,6 +253,6 @@ Với thay đổi lớn, hãy [mở issue](https://github.com/nhan4013/profolio/
 
 ## 📄 License
 
-Phát hành theo giấy phép **MIT** — xem chi tiết trong file [`LICENSE`](./LICENSE).
+Released under the **MIT** license — see the [`LICENSE`](./LICENSE) file for details.
 
 © 2026 nhan4013 - Xuan Nhan Pham.
