@@ -185,7 +185,7 @@ export default function CrtMonitor() {
           background: "#0a0e0a",
           borderRadius: "2px",
           boxShadow: "inset 0 0 70px rgba(0,0,0,0.82)",
-          pointerEvents: entered ? "auto" : "none",
+          pointerEvents: "auto",
         }}
       >
         {entered ? (
@@ -204,7 +204,18 @@ export default function CrtMonitor() {
             <div className="screen-fx" aria-hidden />
           </div>
         ) : (
-          <IdleScreen />
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              document.body.style.cursor = "default";
+              enter();
+            }}
+            className="h-full w-full"
+            style={{ cursor: "var(--classic-hand-cursor)" }}
+          >
+            <IdleScreen />
+          </div>
         )}
       </Html>
 
