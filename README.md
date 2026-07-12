@@ -246,7 +246,7 @@ For larger changes, please [open an issue](https://github.com/nhan4013/profolio/
 
 - 🌐 Portfolio: <https://profolio-4v4.pages.dev>
 - 💼 LinkedIn: <https://www.linkedin.com/in/xnhan0205/>
-- ✉️ Email: [xnhan0205@gmail.com](mailto:xnhan0205@gmail.com)
+- ✉️ Email: [xnhan0205@gmail.com](mailto:nhanpham4013@gmail.com)
 - 🐙 GitHub: [@nhan4013](https://github.com/nhan4013)
 
 ---
